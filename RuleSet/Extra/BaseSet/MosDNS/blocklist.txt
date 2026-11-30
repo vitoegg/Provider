@@ -15,7 +15,6 @@ domain:cpatrk.net
 domain:cr-nielsen.com
 domain:cws-cctv.conviva.com
 domain:datk.anythinktech.com
-domain:dl.zuimeitianqi.com
 domain:easytomessage.com
 domain:errlog.umeng.com
 domain:errnewlog.umeng.com
@@ -28,7 +27,6 @@ domain:giocdn.com
 domain:gjfzpt.cn
 domain:googletagmanager.com
 domain:gozendata.com
-domain:graph.facebook.com
 domain:growingio.com
 domain:gz-data.com
 domain:gzads.com
@@ -42,7 +40,6 @@ domain:log.snssdk.com
 domain:marketo.com
 domain:mars.jd.com
 domain:mime.baidu.com
-domain:mmgame.qpic.cn
 domain:mobileapptracking.com
 domain:mon.zijieapi.com
 domain:mountaintoys.cn
@@ -89,19 +86,15 @@ domain:tapfiliate.com
 domain:tapinfluence.com
 domain:tapstream.com
 domain:tend.io
-domain:terms-drcn.platform.dbankcloud.cn
 domain:tracking.intl.miui.com
 domain:trackingio.com
 domain:udrig.com
-domain:vali-ugc.cp31.ott.cibntv.net
 domain:wetype.weixin.qq.com
 domain:woopra.com
 domain:wootric.com
 domain:wowanalytics.co.uk
 domain:zoomanalytics.co
 full:analytics.slashdotmedia.com
-full:api.miwifi.com
-full:app-site-association.cdn-apple.com
 full:blackhole.m.jd.com
 full:cm.bilibili.com
 full:dataflow.biliapi.com
@@ -110,7 +103,6 @@ full:http-inputs-notion.splunkcloud.com
 full:js.users.51.la
 full:mc.51.la
 full:prpr.96110.cn.com
-full:safebrowsing.googleapis.com
 full:safebrowsing.urlsec.qq.com
 full:spider-tracker.xiaohongshu.com
 full:stat.youpin.mi.com
