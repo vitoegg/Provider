@@ -73,7 +73,7 @@ curl -fSLO https://raw.githubusercontent.com/vitoegg/Provider/master/Script/Netw
 -s password             Shadowsocks 密码，16 字节密钥的 base64 编码
 -p port                 Shadowsocks 端口
 --update                更新 Shadowsocks
--u                      卸载
+-u, --uninstall         卸载
 -h, --help              显示帮助
 ```
 
@@ -200,7 +200,7 @@ curl -fSLO https://raw.githubusercontent.com/vitoegg/Provider/master/Script/Netw
 ### 参数说明
 ```text
 -6 yes|no               是否保留 IPv6 配置，默认 yes
--u                      移除内核优化配置
+-u, --uninstall         移除内核优化配置
 -h, --help              显示帮助
 ```
 
@@ -225,7 +225,7 @@ curl -fSLO https://raw.githubusercontent.com/vitoegg/Provider/master/Script/Netw
 --whitelist ITEM [...]     设置白名单，完整列表覆盖原有设置
 --whitelist off            关闭白名单，放行全部入站
 --list                     查看当前设置
---uninstall                全部移除
+-u, --uninstall            全部移除
 -h, --help                 显示帮助
 RULE                       源端口:目标IP或域名:目标端口[:SNAT_IP[:MSS]]
 ITEM                       IP、IP段、域名、URL 或本地文件路径
@@ -249,7 +249,7 @@ curl -fSLO https://raw.githubusercontent.com/vitoegg/Provider/master/Script/Netw
 ```text
 --apply                 应用传入的 config/key 变更
 --reset                 重置为传入的 config/key 状态
---remove                移除 sshg 托管的 SSH 配置与公钥
+--remove, -u, --uninstall  移除 sshg 托管的 SSH 配置与公钥
 config=ssh              写入 SSH hardening 配置
 key=...                 确保 root 可使用该 ssh-ed25519 公钥，必要时写入 authorized_keys3
 -h, --help              显示帮助

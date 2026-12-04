@@ -37,7 +37,7 @@ show_usage() {
 用法:
   shadowsocks.sh [-s PASSWORD] [-p PORT]
   shadowsocks.sh --update
-  shadowsocks.sh -u
+  shadowsocks.sh -u, --uninstall
   shadowsocks.sh -h, --help
 EOF
 }
@@ -59,7 +59,7 @@ parse_args() {
         elif [ "$1" = --update ]; then
             UPDATE_REQUESTED=1
             shift
-        elif [ "$1" = -u ]; then
+        elif [ "$1" = -u ] || [ "$1" = --uninstall ]; then
             UNINSTALL_REQUESTED=1
             shift
         elif [ "$1" = -h ] || [ "$1" = --help ]; then
@@ -104,8 +104,8 @@ ensure_dependencies() {
     command -v ss >/dev/null 2>&1 || missing+=(iproute2)
     [ "${#missing[@]}" -eq 0 ] && return 0
     log_info "正在安装缺失依赖：${missing[*]}"
-    DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 || fail "软件包索引更新失败。"
-    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 update -qq >/dev/null 2>&1 || fail "软件包索引更新失败。"
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
         fail "依赖安装失败：${missing[*]}"
     log_info "已安装依赖：${missing[*]}"
 }
@@ -364,7 +364,7 @@ EOF
 show_result() {
     if [ "$UPDATE_REQUESTED" -eq 0 ]; then
         log_info "Shadowsocks 已启动，服务端口：$SS_PORT"
-        show_configuration
+        [ "${PROVIDER_NO_SUMMARY:-0}" = 1 ] || show_configuration
     elif [ "$BINARY_CHANGED" -eq 1 ]; then
         log_info "Shadowsocks 已更新：${CURRENT_VERSION} -> ${TARGET_VERSION}"
     else

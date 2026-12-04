@@ -112,9 +112,9 @@ ensure_dependencies() {
     [ -e /etc/ssl/certs/ca-certificates.crt ] || missing+=(ca-certificates)
     [ "${#missing[@]}" -gt 0 ] || return 0
     log_info "正在安装缺失依赖：${missing[*]}"
-    DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 ||
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 update -qq >/dev/null 2>&1 ||
         fail "软件包索引更新失败"
-    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
         fail "依赖安装失败：${missing[*]}"
     log_info "已安装依赖：${missing[*]}"
 }
@@ -207,7 +207,7 @@ stage_package() {
 apply_changes() {
     local package="${WORK_DIR}/smartdns.deb" candidate="${WORK_DIR}/smartdns.conf" directory staged
     if [ -f "$package" ]; then
-        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+        DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq \
             -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
             "$package" >/dev/null 2>&1 || fail "SmartDNS 软件包安装失败"
         PACKAGE_CHANGED=1
@@ -272,11 +272,15 @@ uninstall_smartdns() {
     fi
     set_dns public
     if package_managed; then
-        DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq smartdns >/dev/null 2>&1 ||
+        DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 purge -y -qq smartdns >/dev/null 2>&1 ||
             fail "SmartDNS 软件包卸载失败"
         log_info "已卸载软件包：smartdns"
     elif [ -x "$SMARTDNS_LEGACY_INSTALLER" ]; then
         "$SMARTDNS_LEGACY_INSTALLER" -u >/dev/null 2>&1 || fail "SmartDNS 卸载失败"
+    else
+        systemctl disable --now "$SERVICE" >/dev/null 2>&1 || true
+        rm -f "$SMARTDNS_BINARY" /etc/systemd/system/smartdns.service /lib/systemd/system/smartdns.service ||
+            fail "无法删除 SmartDNS 文件"
     fi
     rm -rf "$config_dir" "${SMARTDNS_DATA_DIRS[@]}" "$SMARTDNS_LEGACY_INIT" ||
         fail "无法删除 SmartDNS 配置和数据目录"

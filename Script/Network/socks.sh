@@ -102,8 +102,8 @@ ensure_dependencies() {
     fi
     [ "${#missing[@]}" -gt 0 ] || return 0
     log_info "正在安装缺失依赖：${missing[*]}"
-    DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 || fail "软件包索引更新失败"
-    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 update -qq >/dev/null 2>&1 || fail "软件包索引更新失败"
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
         fail "依赖安装失败：${missing[*]}"
     log_info "已安装依赖：${missing[*]}"
 }
@@ -200,7 +200,7 @@ uninstall_dante() {
         log_info "已停止并禁用服务：${SERVICE_NAME}"
     fi
     if dpkg-query -W -f='${db:Status-Abbrev}' dante-server 2>/dev/null | grep -q '^ii '; then
-        DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq dante-server >/dev/null 2>&1 ||
+        DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 purge -y -qq dante-server >/dev/null 2>&1 ||
             fail "卸载 Dante 失败"
         log_info "已卸载软件包：dante-server"
     fi

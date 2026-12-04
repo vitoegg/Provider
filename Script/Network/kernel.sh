@@ -30,7 +30,7 @@ show_help() {
     cat << 'EOF'
 用法:
   kernel.sh [-6 yes|no]
-  kernel.sh -u
+  kernel.sh -u, --uninstall
   kernel.sh -h, --help
 EOF
 }
@@ -46,7 +46,7 @@ parse_args() {
                 IPV6="$2"
                 shift 2
                 ;;
-            -u)
+            -u|--uninstall)
                 [ "$ipv6_seen" = "0" ] || fail '参数 -u 与 -6 不能同时使用'
                 MODE="remove"
                 shift

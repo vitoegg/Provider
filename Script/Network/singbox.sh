@@ -221,8 +221,8 @@ ensure_dependencies() {
     command -v ss >/dev/null 2>&1 || missing+=(iproute2)
     [ "${#missing[@]}" -eq 0 ] && return 0
     log_info "正在安装缺失依赖：${missing[*]}"
-    DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 || fail "软件包索引更新失败。"
-    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 update -qq >/dev/null 2>&1 || fail "软件包索引更新失败。"
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
         fail "依赖安装失败：${missing[*]}"
     log_info "已安装依赖：${missing[*]}"
 }
@@ -621,7 +621,7 @@ apply_changes() {
     local directory staged
 
     if [ -n "$PACKAGE_FILE" ]; then
-        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+        DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq \
             -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
             "$PACKAGE_FILE" >/dev/null 2>&1 || fail "sing-box 软件包安装失败。"
         PACKAGE_CHANGED=1
@@ -683,7 +683,7 @@ uninstall_singbox() {
         log_info "已禁用服务：sing-box.service"
     fi
     if package_known; then
-        DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq sing-box >/dev/null 2>&1 ||
+        DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 purge -y -qq sing-box >/dev/null 2>&1 ||
             fail "sing-box 软件包卸载失败。"
         log_info "已卸载软件包：sing-box"
     fi
@@ -741,7 +741,7 @@ show_configuration() {
 show_result() {
     if [ "$UPDATE_REQUESTED" -eq 0 ]; then
         log_info "sing-box 配置完成并正在运行。"
-        show_configuration
+        [ "${PROVIDER_NO_SUMMARY:-0}" = 1 ] || show_configuration
     elif [ "$PACKAGE_CHANGED" -eq 1 ]; then
         log_info "sing-box 已更新：${CURRENT_VERSION} -> ${TARGET_VERSION}"
     else

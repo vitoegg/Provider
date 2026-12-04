@@ -28,7 +28,7 @@ show_help() {
     printf '%s' "用法:
   sshg.sh --apply [config=ssh] [key='ssh-ed25519 AAAA...']
   sshg.sh --reset [config=ssh] [key='ssh-ed25519 AAAA...']
-  sshg.sh --remove
+  sshg.sh --remove | -u, --uninstall
   sshg.sh -h, --help
 "
 }
@@ -185,6 +185,10 @@ main() {
     case "${1:-}" in
         --apply|--reset|--remove)
             action="${1#--}"
+            shift
+            ;;
+        -u|--uninstall)
+            action="remove"
             shift
             ;;
         -h|--help)

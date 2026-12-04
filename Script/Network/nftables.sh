@@ -33,6 +33,7 @@ SOURCES_CHANGED=0
 declare -gA RESOLVED=() CACHED_DNS=() LIST_SOURCE=() LIST_STATE=()
 
 log_info() { printf '[INFO] %s\n' "$*"; }
+log_warning() { printf '[WARNING] %s\n' "$*" >&2; }
 log_error() { printf '[ERROR] %s\n' "$*" >&2; }
 fail() { log_error "$*"; exit 1; }
 require_root() { [ "$EUID" -eq 0 ] || fail "此操作必须以 root 权限运行"; }
@@ -49,7 +50,7 @@ show_help() {
   nftables.sh --whitelist <IP|IP段|域名|URL|文件路径> [...]
   nftables.sh --whitelist off
   nftables.sh --list
-  nftables.sh --uninstall
+  nftables.sh -u, --uninstall
   nftables.sh -h, --help
 EOF
 }
@@ -133,8 +134,8 @@ ensure_dependencies() {
     [ "${#missing[@]}" -gt 0 ] || return 0
     command -v apt-get >/dev/null 2>&1 || fail "缺少依赖且未检测到 apt-get：${missing[*]}"
     log_info "正在安装缺失依赖：${missing[*]}"
-    DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null 2>&1 || fail "软件包索引更新失败"
-    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 update -qq >/dev/null 2>&1 || fail "软件包索引更新失败"
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y -qq "${missing[@]}" >/dev/null 2>&1 ||
         fail "依赖安装失败：${missing[*]}"
     log_info "已安装依赖：${missing[*]}"
 }
@@ -188,7 +189,7 @@ resolve_domain() {
         [ "$SYNC_MODE" != user ] || fail "域名解析失败：${domain}"
         ip="${CACHED_DNS[$domain]:-}"
         validate_ipv4 "$ip" || fail "域名解析失败且无可用缓存：${domain}"
-        log_error "域名解析失败，沿用缓存：${domain} -> ${ip}"
+        log_warning "域名解析失败，沿用缓存：${domain} -> ${ip}"
     fi
     RESOLVED["$domain"]="$ip"
     [ "${CACHED_DNS[$domain]:-}" = "$ip" ] || SOURCES_CHANGED=1
@@ -247,7 +248,7 @@ refresh_list() {
     fi
     [ "$SYNC_MODE" != user ] || fail "白名单来源获取失败或内容无效：${item}"
     [ -f "$current" ] || fail "白名单来源获取失败且无可用副本：${item}"
-    log_error "白名单来源获取失败或内容无效，沿用旧副本：${item}"
+    log_warning "白名单来源获取失败或内容无效，沿用旧副本：${item}"
     LIST_SOURCE["$item"]="$current"
     LIST_STATE["$name"]="keep"
 }
@@ -663,7 +664,7 @@ show_list() {
 main() {
     local command="${1:-}"
     case "$command" in
-        --help|-h|--list|--sync|--uninstall)
+        --help|-h|--list|--sync|-u|--uninstall)
             [ "$#" -eq 1 ] || fail "${command} 不接受额外参数"
             ;;
     esac
@@ -672,7 +673,7 @@ main() {
         --list) require_root; show_list ;;
         --forward|--whitelist) parse_declaration "$@"; run_change user ;;
         --sync) run_change timer ;;
-        --uninstall) run_uninstall ;;
+        -u|--uninstall) run_uninstall ;;
         "") show_help; return 1 ;;
         *) fail "未知参数：${command}，请执行 --help 查看用法" ;;
     esac
