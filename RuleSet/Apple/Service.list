@@ -1,5 +1,5 @@
-# 更新时间: 2026-10-28 13:49:12
-# 规则条数: 1559
+# 更新时间: 2026-12-04 21:26:51
+# 规则条数: 1560
 # 规则来源:
 # - https://github.com/blackmatrix7/ios_rule_script
 # - https://github.com/Loyalsoldier/surge-rules
@@ -1009,6 +1009,7 @@
 .icloud.ch
 .icloud.com
 .icloud.com.cn
+.icloud.com.edgekey.net
 .icloud.de
 .icloud.ee
 .icloud.fi
