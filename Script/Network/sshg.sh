@@ -4,68 +4,58 @@ set -o pipefail
 
 SSHD_DROPIN="/etc/ssh/sshd_config.d/00-sshg.conf"
 KEY_FILE="/root/.ssh/authorized_keys3"
+ROOT_KEYS=(/root/.ssh/authorized_keys /root/.ssh/authorized_keys2)
 SSH_CONFIG_CHANGED=0
+SSHD_CFG="PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+PermitRootLogin prohibit-password
+MaxAuthTries 3
+MaxStartups 10:30:60
+AuthorizedKeysFile .ssh/authorized_keys .ssh/authorized_keys2 .ssh/authorized_keys3
+"
 
 log_info() {
     printf '[INFO] %s\n' "$*"
 }
 
-log_warning() {
-    printf '[WARNING] %s\n' "$*" >&2
-}
-
-log_error() {
-    printf '[ERROR] %s\n' "$*" >&2
-}
-
 fail() {
-    log_error "$*"
+    printf '[ERROR] %s\n' "$*" >&2
     exit 1
 }
 
 show_help() {
-    cat << 'EOF'
-用法:
+    printf '%s' "用法:
   sshg.sh --apply [config=ssh] [key='ssh-ed25519 AAAA...']
   sshg.sh --reset [config=ssh] [key='ssh-ed25519 AAAA...']
   sshg.sh --remove
   sshg.sh -h, --help
-EOF
+"
 }
 
-trim() {
-    local value="$1"
-    value="${value#"${value%%[![:space:]]*}"}"
-    printf '%s' "${value%"${value##*[![:space:]]}"}"
+parse_key() {
+    [[ "$1" != *$'\n'* && "$1" =~ ^[[:space:]]*(ssh-ed25519|ssh-rsa)[[:blank:]]+([A-Za-z0-9+/=]+)([[:space:]]|$) ]] ||
+        return 1
+    REPLY="${BASH_REMATCH[1]} ${BASH_REMATCH[2]}"
 }
 
-public_key_id() {
-    local key="$1" key_type key_body
-    case "$key" in
-        *'
-'*)
-            return 1
-            ;;
-    esac
-    read -r key_type key_body _ <<< "$key"
-    case "$key_type" in
-        ssh-ed25519|ssh-rsa) ;;
-        *)
-            return 1
-            ;;
-    esac
-    [[ "$key_body" =~ ^[A-Za-z0-9+/=]+$ ]] || return 1
-    printf '%s %s\n' "$key_type" "$key_body"
-}
-
-require_root() {
-    [ "$(id -u)" = "0" ] || fail "此操作必须以 root 权限运行"
-}
-
-sshd_cmd() {
-    command -v sshd 2>/dev/null && return 0
-    [ -x /usr/sbin/sshd ] || return 1
-    printf '%s\n' /usr/sbin/sshd
+has_key() {
+    local target="$1" file line
+    shift
+    if [ -n "$target" ]; then
+        parse_key "$target" || return 1
+        target="$REPLY"
+    fi
+    for file in "$@"; do
+        [ -s "$file" ] || continue
+        while IFS= read -r line || [ -n "$line" ]; do
+            parse_key "${line%%#*}" || continue
+            if [ -z "$target" ] || [ "$REPLY" = "$target" ]; then
+                return 0
+            fi
+        done < "$file"
+    done
+    return 1
 }
 
 acquire_lock() {
@@ -75,39 +65,19 @@ acquire_lock() {
     flock -w 5 9 || fail "检测到其他任务正在执行中，请稍后重试"
 }
 
-key_file_has_key() {
-    local file="$1" target="${2:-}" line value
-    [ -s "$file" ] || return 1
-    if [ -n "$target" ]; then
-        target="$(public_key_id "$target")" || return 1
-    fi
-    while IFS= read -r line || [ -n "$line" ]; do
-        value="$(public_key_id "$(trim "${line%%#*}")" 2>/dev/null || true)"
-        [ -n "$value" ] || continue
-        if [ -z "$target" ] || [ "$value" = "$target" ]; then
-            return 0
-        fi
-    done < "$file"
-    return 1
-}
-
-root_key_exists() {
-    local key="${1:-}" include_managed="${2:-1}" file
-    local -a files=(/root/.ssh/authorized_keys /root/.ssh/authorized_keys2)
-    [ "$include_managed" = "0" ] || files+=("$KEY_FILE")
-    for file in "${files[@]}"; do
-        key_file_has_key "$file" "$key" && return 0
-    done
-    return 1
+remove_key() {
+    [ -e "$KEY_FILE" ] || [ -L "$KEY_FILE" ] || return 0
+    rm -f "$KEY_FILE" || fail "无法删除托管密钥"
+    log_info "已删除托管密钥"
 }
 
 write_key() {
     local key="$1" tmp
-    if root_key_exists "$key" 0; then
+    if has_key "$key" "${ROOT_KEYS[@]}"; then
         remove_key
         return 0
     fi
-    key_file_has_key "$KEY_FILE" "$key" && return 0
+    has_key "$key" "$KEY_FILE" && return 0
     mkdir -p "${KEY_FILE%/*}" || fail "无法创建密钥目录"
     chmod 700 "${KEY_FILE%/*}" 2>/dev/null || true
     tmp="$(mktemp "${KEY_FILE}.XXXXXX")" || fail "无法创建托管密钥临时文件"
@@ -117,69 +87,51 @@ write_key() {
     log_info "已写入托管密钥"
 }
 
-remove_key() {
-    [ -e "$KEY_FILE" ] || [ -L "$KEY_FILE" ] || return 0
-    rm -f "$KEY_FILE" || fail "无法删除托管密钥"
-    log_info "已删除托管密钥"
-}
-
-sshd_has_dropin_include() {
-    [ -f /etc/ssh/sshd_config ] || return 1
-    grep -Eiq '^[[:space:]]*Include[[:space:]]+"?/etc/ssh/sshd_config\.d/\*\.conf"?([[:space:]]|$)' \
-        /etc/ssh/sshd_config
-}
-
-sshd_effective_config_ok() {
-    local effective
-    effective="$("$1" -T -C user=root,host=localhost,addr=127.0.0.1 2>/dev/null)" || return 1
-    awk '
-        {
-            key = $1
-            $1 = ""
-            sub(/^[[:space:]]+/, "")
-            value[key] = $0
-        }
-        END {
-            root = value["permitrootlogin"]
-            if (root == "without-password") {
-                root = "prohibit-password"
-            }
-            valid = value["passwordauthentication"] == "no" &&
-                value["kbdinteractiveauthentication"] == "no" &&
-                value["pubkeyauthentication"] == "yes" && root == "prohibit-password" &&
-                value["maxauthtries"] == "3" && value["maxstartups"] == "10:30:60" &&
-                value["authorizedkeysfile"] == ".ssh/authorized_keys .ssh/authorized_keys2 .ssh/authorized_keys3"
-            exit(valid ? 0 : 1)
-        }
-    ' <<< "$effective"
-}
-
 write_ssh_config() {
-    local file tmp sshd
+    local sshd tmp
     SSH_CONFIG_CHANGED=0
-    sshd_has_dropin_include || fail "sshd_config 未包含 /etc/ssh/sshd_config.d/*.conf"
-    sshd="$(sshd_cmd)" || fail "未检测到 sshd"
+    grep -Eiq '^[[:space:]]*Include[[:space:]]+"?/etc/ssh/sshd_config\.d/\*\.conf"?([[:space:]]|$)' \
+        /etc/ssh/sshd_config 2>/dev/null || fail "sshd_config 未包含 /etc/ssh/sshd_config.d/*.conf"
+    sshd="$(command -v sshd 2>/dev/null || true)"
+    if [ -z "$sshd" ] && [ -x /usr/sbin/sshd ]; then
+        sshd="/usr/sbin/sshd"
+    fi
+    [ -n "$sshd" ] || fail "未检测到 sshd"
     mkdir -p /run/sshd 2>/dev/null || true
-    file="$SSHD_DROPIN"
-    mkdir -p "${file%/*}" || fail "无法创建 SSH 配置目录"
-    tmp="$(mktemp "${file}.XXXXXX")" || fail "无法创建 SSH 配置临时文件"
-    cat > "$tmp" << 'EOF' || fail "无法写入 SSH 配置"
-PasswordAuthentication no
-KbdInteractiveAuthentication no
-PubkeyAuthentication yes
-PermitRootLogin prohibit-password
-MaxAuthTries 3
-MaxStartups 10:30:60
-AuthorizedKeysFile .ssh/authorized_keys .ssh/authorized_keys2 .ssh/authorized_keys3
-EOF
-    if cmp -s "$tmp" "$file"; then
-        rm -f "$tmp"
-    else
-        mv "$tmp" "$file" || fail "无法安装 SSH 配置"
+    mkdir -p "${SSHD_DROPIN%/*}" || fail "无法创建 SSH 配置目录"
+    if ! { [ -f "$SSHD_DROPIN" ] && printf '%s' "$SSHD_CFG" | cmp -s - "$SSHD_DROPIN" 2>/dev/null; }; then
+        tmp="$(mktemp "${SSHD_DROPIN}.XXXXXX")" || fail "无法创建 SSH 配置临时文件"
+        printf '%s' "$SSHD_CFG" > "$tmp" || fail "无法写入 SSH 配置"
+        mv "$tmp" "$SSHD_DROPIN" || fail "无法安装 SSH 配置"
         SSH_CONFIG_CHANGED=1
     fi
     # sshd -T 只读真实路径，候选必须先落盘才能校验；失败时保留候选并停在此处。
-    sshd_effective_config_ok "$sshd" || fail "SSH 生效配置不符合预期"
+    "$sshd" -T -C user=root,host=localhost,addr=127.0.0.1 2>/dev/null | awk '
+        {
+            k = tolower($1)
+            $1 = ""
+            sub(/^[ \t]+/, "")
+            if (NR == FNR) {
+                want[k] = $0
+                n++
+            } else {
+                got[k] = $0
+            }
+        }
+        END {
+            if (!n) {
+                exit 1
+            }
+            if (got["permitrootlogin"] == "without-password") {
+                got["permitrootlogin"] = "prohibit-password"
+            }
+            for (k in want) {
+                if (got[k] != want[k]) {
+                    exit 1
+                }
+            }
+        }
+    ' "$SSHD_DROPIN" - || fail "SSH 生效配置不符合预期"
     if [ "$SSH_CONFIG_CHANGED" = "1" ]; then
         log_info "SSH 配置已应用"
     fi
@@ -209,51 +161,27 @@ reload_ssh() {
 }
 
 admission_auth() {
-    local managed_after="$1" key="$2" config_seen="$3"
-    root_key_exists "" 0 && return 0
-    case "$managed_after" in
+    local managed="$1" key="$2" cfg="$3"
+    has_key "" "${ROOT_KEYS[@]}" && return 0
+    case "$managed" in
         set)
-            key_file_has_key "$KEY_FILE" "$key" ||
-                log_warning "提交后 root 仅保留本次提供的公钥，请确认该公钥可用"
+            has_key "$key" "$KEY_FILE" ||
+                printf '[WARNING] %s\n' "提交后 root 仅保留本次提供的公钥，请确认该公钥可用" >&2
             ;;
         keep)
-            [ "$config_seen" = "0" ] || key_file_has_key "$KEY_FILE" || fail "未检测到 root SSH 公钥"
+            [ "$cfg" = "0" ] || has_key "" "$KEY_FILE" || fail "未检测到 root SSH 公钥"
             ;;
         remove)
-            [ "$config_seen" = "0" ] || fail "未检测到 root SSH 公钥"
-            key_file_has_key "$KEY_FILE" || return 0
+            [ "$cfg" = "0" ] || fail "未检测到 root SSH 公钥"
+            has_key "" "$KEY_FILE" || return 0
             [ "${SSHG_ALLOW_LOCKOUT:-0}" = "1" ] ||
                 fail "移除托管公钥后 root 将没有可用公钥；如确认请设置 SSHG_ALLOW_LOCKOUT=1 重试"
             ;;
     esac
 }
 
-run_change() {
-    local mode="$1" key="$2" key_seen="$3" config_seen="$4" managed_after=keep
-
-    if [ "$key_seen" = "1" ]; then
-        managed_after=set
-    elif [ "$mode" = "reset" ]; then
-        managed_after=remove
-    fi
-
-    admission_auth "$managed_after" "$key" "$config_seen"
-
-    if [ "$managed_after" = "set" ]; then
-        write_key "$key"
-    elif [ "$managed_after" = "remove" ]; then
-        remove_key
-    fi
-    if [ "$config_seen" = "1" ]; then
-        write_ssh_config
-    elif [ "$mode" = "reset" ]; then
-        remove_ssh_config
-    fi
-    [ "$SSH_CONFIG_CHANGED" = "0" ] || reload_ssh
-}
-
 main() {
-    local action="" key_value="" arg key_seen=0 config_seen=0
+    local action="" key="" arg key_seen=0 cfg_seen=0 managed="keep"
     case "${1:-}" in
         --apply|--reset|--remove)
             action="${1#--}"
@@ -274,36 +202,57 @@ main() {
 
     if [ "$action" = "remove" ]; then
         [ "$#" -eq 0 ] || fail "动作 --remove 不接受参数"
-        action=reset
+        action="reset"
     fi
 
-    while [ "$#" -gt 0 ]; do
-        arg="$1"
+    for arg in "$@"; do
         case "$arg" in
             key=*)
                 key_seen=1
-                key_value="$(trim "${arg#key=}")"
+                key="${arg#key=}"
+                key="${key#"${key%%[![:space:]]*}"}"
+                key="${key%"${key##*[![:space:]]}"}"
+                ;;
+            config=ssh)
+                cfg_seen=1
                 ;;
             config=*)
-                config_seen=1
-                [ "${arg#config=}" = "ssh" ] || fail "配置参数无效"
+                fail "配置参数无效"
                 ;;
             *)
                 fail "未知参数: $arg"
                 ;;
         esac
-        shift
     done
 
     if [ "$key_seen" = "1" ]; then
-        public_key_id "$key_value" >/dev/null || fail "SSH 公钥格式无效"
+        parse_key "$key" || fail "SSH 公钥格式无效"
     fi
-    if [ "$action" = "apply" ] && [ "$key_seen$config_seen" = "00" ]; then
+    if [ "$action" = "apply" ] && [ "$key_seen$cfg_seen" = "00" ]; then
         fail "没有需要执行的操作"
     fi
-    require_root
+
+    (( EUID == 0 )) || fail "此操作必须以 root 权限运行"
     acquire_lock
-    run_change "$action" "$key_value" "$key_seen" "$config_seen"
+
+    if [ "$key_seen" = "1" ]; then
+        managed="set"
+    elif [ "$action" = "reset" ]; then
+        managed="remove"
+    fi
+
+    admission_auth "$managed" "$key" "$cfg_seen"
+    if [ "$managed" = "set" ]; then
+        write_key "$key"
+    elif [ "$managed" = "remove" ]; then
+        remove_key
+    fi
+    if [ "$cfg_seen" = "1" ]; then
+        write_ssh_config
+    elif [ "$action" = "reset" ]; then
+        remove_ssh_config
+    fi
+    [ "$SSH_CONFIG_CHANGED" = "0" ] || reload_ssh
 }
 
 main "$@"
