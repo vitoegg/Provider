@@ -1,5 +1,5 @@
-# 更新时间: 2026-12-02 00:10:54
-# 规则条数: 110475
+# 更新时间: 2026-12-08 16:52:07
+# 规则条数: 110476
 # 规则来源:
 # - https://github.com/blackmatrix7/ios_rule_script
 # - https://ruleset.skk.moe/List/non_ip/microsoft_cdn.conf
@@ -110231,6 +110231,7 @@ amdlive.ctnd.com.edgesuite.net
 analytics.strava.com
 antvlive.ab5c6921.cdnviet.com
 api.blipsandchitz.me
+api.day.app
 app-analytics-services.com
 app-measurement-cn.com
 app-measurement.com
