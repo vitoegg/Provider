@@ -1,6 +1,8 @@
 payload:
 # Sync with GitHub/Provider/RuleSet/Extra/BaseSet/Surge/China.list
 
+  # Bark Push Server
+  - 'api.day.app'
   # Turkey Giftcard
   - '+.oyunfor.com'
   # Zimuku
