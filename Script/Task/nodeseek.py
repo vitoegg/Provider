@@ -1,4 +1,4 @@
-# cron:5 0 * * *
+# cron:15 7 * * *
 # new Env('NodeSeek每日签到');
 """
 Version: 2.1.0
