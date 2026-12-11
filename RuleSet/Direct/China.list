@@ -1,5 +1,5 @@
-# 更新时间: 2026-12-08 16:52:07
-# 规则条数: 110476
+# 更新时间: 2026-12-11 23:57:47
+# 规则条数: 110477
 # 规则来源:
 # - https://github.com/blackmatrix7/ios_rule_script
 # - https://ruleset.skk.moe/List/non_ip/microsoft_cdn.conf
@@ -70866,6 +70866,7 @@
 .paympay.com
 .paynews.net
 .paypaytech.com
+.paytr.com
 .pb89.com
 .pbaohza.com
 .pbaohzc.com

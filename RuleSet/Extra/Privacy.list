@@ -1,5 +1,5 @@
-# 更新时间: 2026-12-04 21:26:51
-# 规则条数: 1031
+# 更新时间: 2026-12-11 23:57:47
+# 规则条数: 1036
 # 规则来源:
 # - https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 # - https://github.com/vitoegg/Provider
@@ -990,6 +990,7 @@
 .wxsnsdy.wxs.qq.com
 .wxsnsdythumb.wxs.qq.com
 .xadsmartget.adgain.cn
+.xai.chronosphere.io
 .xc.gdt.qq.com
 .xcx.dcad01.com
 .xiaomi-dtv.m.cn.miaozhen.com
@@ -1013,12 +1014,16 @@
 .zxid-m.mobileservice.cn
 analytics.slashdotmedia.com
 blackhole.m.jd.com
+browser-intake-datadoghq.com
+cdn.usefathom.com
 cm.bilibili.com
 dataflow.biliapi.com
 events.mapbox.com
 http-inputs-notion.splunkcloud.com
+http-intake.logs.us5.datadoghq.com
 js.users.51.la
 mc.51.la
+openai.qualtrics.com
 prpr.96110.cn.com
 spider-tracker.xiaohongshu.com
 stat.youpin.mi.com
