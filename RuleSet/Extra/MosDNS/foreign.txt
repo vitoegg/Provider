@@ -1963,7 +1963,6 @@ domain:api.moomoobull.com
 domain:api.nebula-emby.com
 domain:api.news
 domain:api.shuaiapi.com
-domain:api.statsig.com
 domain:apiary.io
 domain:apiauto.ru
 domain:apibay.org
@@ -17970,6 +17969,7 @@ domain:opal.google
 domain:open.com.hk
 domain:openai.com
 domain:openai.org
+domain:openaimerge.com
 domain:openallweb.com
 domain:openamt.com
 domain:openapiplatform.com
@@ -20959,6 +20959,7 @@ domain:seaporn.org
 domain:seapuff.com
 domain:search.com
 domain:search.xxx
+domain:searchgpt.com
 domain:searchlightpictures.com
 domain:searchtruth.com
 domain:searx.me
@@ -26362,7 +26363,6 @@ domain:x86.fr
 domain:x99av.com
 domain:x9wang.com
 domain:xacmbq.xyz
-domain:xai.chronosphere.io
 domain:xamarin.com
 domain:xandr.com
 domain:xanga.com
@@ -27968,14 +27968,12 @@ full:az764295.vo.msecnd.net
 full:bbs.boingboing.net
 full:beck-online.beck.de
 full:blizzard.nefficient.co.kr
-full:browser-intake-datadoghq.com
 full:bybit.ada.support
 full:cbsi.live.ott.irdeto.com
 full:cbsplaylistserver.aws.syncbak.com
 full:cbsservice.aws.syncbak.com
 full:cdn-spotify-experiments.conductrics.com
 full:cdn.js7k.com
-full:cdn.usefathom.com
 full:cisco.evergage.com
 full:client-api.arkoselabs.com
 full:cloud.oracle.com
@@ -28025,10 +28023,8 @@ full:ntp7.ntp-servers.net
 full:ntppool1.time.nl
 full:ntppool2.time.nl
 full:nvidia.tt.omtrdc.net
-full:o33249.ingest.sentry.io
 full:ood.opsource.net
 full:openai-api.arkoselabs.com
-full:openai.qualtrics.com
 full:practivate.adobe
 full:practivate.adobe.ipp
 full:practivate.adobe.newoa

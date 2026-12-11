@@ -358,6 +358,7 @@ domain:wootric.com
 domain:wowanalytics.co.uk
 domain:www.adsage.cn
 domain:www.adsmogo.com
+domain:xai.chronosphere.io
 domain:yfanads.com
 domain:youxi.baidu.com
 domain:zhangyuyidong.cn
@@ -620,6 +621,7 @@ full:books-analytics-events.apple.com
 full:boost-cmp.hismarttv.com
 full:bootpreload.uve.weibo.com
 full:brandadsstatic.vivo.com.cn
+full:browser-intake-datadoghq.com
 full:browsercfg-drcn.cloud.dbankcloud.cn
 full:bsrv.qq.com
 full:business-api.tiktok.com
@@ -643,6 +645,7 @@ full:cdn.chinaliftoff-creatives.io
 full:cdn.hpplay.com.cn
 full:cdn.iads.unitychina.cn
 full:cdn.liftoff-creatives.io
+full:cdn.usefathom.com
 full:cdn.ynuf.aliapp.org
 full:cfg.imtt.qq.com
 full:chat1.jd.com
@@ -763,6 +766,7 @@ full:hotupgrade.hpplay.cn
 full:houyi.kkmh.com
 full:hpplay.cdn.cibn.cc
 full:http-inputs-notion.splunkcloud.com
+full:http-intake.logs.us5.datadoghq.com
 full:hugelog.fcbox.com
 full:huichuan-mc.sm.cn
 full:huichuan.sm.cn
@@ -947,6 +951,7 @@ full:open.kuaishouzt.com
 full:open.kwaizt.com
 full:open.snssdk.com
 full:openadapi.fancydsp.com
+full:openai.qualtrics.com
 full:optimus-ads.amap.com
 full:orbit.jd.com
 full:oss.cdn.aiclk.com
