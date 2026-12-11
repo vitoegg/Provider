@@ -4,6 +4,8 @@
 .chatgpt.com
 .chatgpt.site
 .chat.com
+.openaimerge.com
+.searchgpt.com
 # > Prism
 .crixet.com
 # > Sora
@@ -17,7 +19,6 @@
 .oaistatsig.com
 .oaiusercontent.com
 .webpubsub.azure.com
-.api.statsig.com
 openaicom.imgix.net
 chat.openai.com.cdn.cloudflare.net
 openaiapi-site.azureedge.net
@@ -27,12 +28,9 @@ openaicomproductionae4b.blob.core.windows.net
 production-openaicom-storage.azureedge.net
 client-api.arkoselabs.com
 openai-api.arkoselabs.com
-# > Tracking
-o33249.ingest.sentry.io
-openai.qualtrics.com
-browser-intake-datadoghq.com
 
 # Claude
+.ant.dev
 .anthropic.com
 .anthropic.team
 .antspace.dev
@@ -48,13 +46,13 @@ browser-intake-datadoghq.com
 .claudeusercontent.com
 .claudepages.dev
 .claudestudio.com
+.claudeacademy.com
 .chatbotclaude.com
 .modelcontextprotocol.com
 .modelcontextprotocol.net
 .modelcontextprotocol.io
 .modelcontextprotocol.org
 cdn.anthropic.com
-cdn.usefathom.com
 anthropic.com.cdn.cloudflare.net
 servd-anthropic-website.b-cdn.net
 anthropic.auth0.com

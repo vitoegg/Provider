@@ -7,6 +7,8 @@ payload:
   - '+.chatgpt.com'
   - '+.chatgpt.site'
   - '+.chat.com'
+  - '+.openaimerge.com'
+  - '+.searchgpt.com'
   # > Prism
   - '+.crixet.com'
   # > Sora
@@ -20,7 +22,6 @@ payload:
   - '+.oaistatsig.com'
   - '+.oaiusercontent.com'
   - '+.webpubsub.azure.com'
-  - '+.api.statsig.com'
   - 'openaicom.imgix.net'
   - 'chat.openai.com.cdn.cloudflare.net'
   - 'openaiapi-site.azureedge.net'
@@ -30,12 +31,9 @@ payload:
   - 'production-openaicom-storage.azureedge.net'
   - 'client-api.arkoselabs.com'
   - 'openai-api.arkoselabs.com'
-  # > Tracking
-  - 'o33249.ingest.sentry.io'
-  - 'openai.qualtrics.com'
-  - 'browser-intake-datadoghq.com'
 
   # Claude
+  - '+.ant.dev'
   - '+.anthropic.com'
   - '+.anthropic.team'
   - '+.antspace.dev'
@@ -51,13 +49,13 @@ payload:
   - '+.claudeusercontent.com'
   - '+.claudepages.dev'
   - '+.claudestudio.com'
+  - '+.claudeacademy.com'
   - '+.chatbotclaude.com'
   - '+.modelcontextprotocol.com'
   - '+.modelcontextprotocol.net'
   - '+.modelcontextprotocol.io'
   - '+.modelcontextprotocol.org'
   - 'cdn.anthropic.com'
-  - 'cdn.usefathom.com'
   - 'anthropic.com.cdn.cloudflare.net'
   - 'servd-anthropic-website.b-cdn.net'
   - 'anthropic.auth0.com'
@@ -129,7 +127,6 @@ payload:
   - '+.grok.com'
   - '+.grok.x.com'
   - '+.grokipedia.com'
-  - '+.xai.chronosphere.io'
   # > Cursor
   - '+.cursor.sh'
   - '+.cursor.com'
