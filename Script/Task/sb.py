@@ -555,6 +555,19 @@ def cap_navigator(user_agent, brands):
     }
 
 
+def cap_signals():
+    """capjs-core 必填信号。缺结果时服务端按自动化浏览器拒绝。"""
+    seen = set()
+    while len(seen) < 6:
+        seen.add(random.randrange(2**31))
+    return {
+        "automationMarkers": {"s": 0, "v": []},
+        "frameWebdriver": {"s": 0, "v": False},
+        "mathRandom": {"s": 0, "v": list(seen)},
+        "nodeProcess": {"s": -1, "v": None},
+    }
+
+
 def cap_fingerprint(user_agent):
     """与默认 UA 一致的 macOS（Apple Silicon）Chrome 指纹。"""
     major = int(re.search(r"Chrome/(\d+)", user_agent).group(1))
@@ -607,6 +620,7 @@ def cap_fingerprint(user_agent):
         },
         "gpu": {"v": "apple", "a": "metal-3", "f": False, "n": False},
         "voices": [176, 19],
+        "sg": cap_signals(),
     }
 
 
