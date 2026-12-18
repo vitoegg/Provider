@@ -261,3 +261,37 @@ key=...                 确保 root 可使用该 ssh-ed25519 公钥，必要时�
 ```bash
 bash sshg.sh --reset config=ssh key='ssh-ed25519 AAAA...'
 ```
+
+## **emby.sh**
+
+### 下载
+```bash
+curl -fSLO https://raw.githubusercontent.com/vitoegg/Provider/master/Script/Network/emby.sh
+```
+
+### 参数说明
+```text
+--port PORT             监听端口（HTTPS/HTTP2）
+--domain DOMAIN         对外反代域名（配合泛域名证书防 CT 日志暴露）
+--upstream HOST         上游 Emby HTTPS 域名
+--cert-path FILE        TLS 证书文件路径
+--key-path FILE         TLS 私钥文件路径
+--path /PREFIX          可选随机路径前缀，缺失或错误路径静默断连
+--ua REGEX              可选 User-Agent 正则白名单，不匹配静默断连
+-u, --uninstall         卸载 Nginx 与证书重载监听单元
+-h, --help              显示帮助
+```
+
+仅安装 Debian 官方基础包 `nginx`，内置 `ssl_reject_handshake on`、`/emby/System/Ext/ServerDomains` 与 `/emby/api/danmu/` 本地 `404`、海报 `301` 内网就地跟随、零缓冲流式转发及 `systemd.path` 证书变更自动热重载。
+
+### 示例命令
+```bash
+bash emby.sh \
+  --port 44443 \
+  --domain sub.example.com \
+  --upstream origin.example.com \
+  --cert-path /etc/ssl/certs/example.com.crt \
+  --key-path /etc/ssl/certs/example.com.key \
+  --path /secretpath \
+  --ua '^SenPlayer/'
+```
