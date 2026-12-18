@@ -110,6 +110,7 @@ domain:buyjingxi.com
 domain:cbdstest.download.prss.microsoft.com
 domain:ccmdls.adobe.com
 domain:cdn.jetbrains.com
+domain:certified-timestamp.globalsign.com
 domain:chatdrama.net
 domain:chatqidian.net
 domain:chatwrite.net
@@ -126,7 +127,9 @@ domain:cn.pool.ntp.org
 domain:cn.sc.com
 domain:collaborate.download.prss.microsoft.com
 domain:collaborateppe.download.prss.microsoft.com
+domain:college.globalsign.com
 domain:createpoint.qti.qualcomm.com
+domain:crl.globalsign.com
 domain:crl.globalsign.net
 domain:crl.kaspersky.com
 domain:ctldl.windowsupdate.com
@@ -156,6 +159,7 @@ domain:eleme.io
 domain:elemecdn.com
 domain:elenet.me
 domain:emas-poc.com
+domain:epkipro.globalsign.com
 domain:etao.com
 domain:f.c2r.ts.cdn.office.net
 domain:feizhu.com
@@ -188,6 +192,7 @@ domain:fymallqa7.com
 domain:fymallqa9.com
 domain:geo.kaspersky.com
 domain:global-download.acer.com
+domain:global.prd.cdn.globalsign.com
 domain:gongyi.xin
 domain:goofish.com
 domain:goselling.com
@@ -202,6 +207,7 @@ domain:hifuntv.com
 domain:hitv.com
 domain:hnbntv.com
 domain:hongxiu.com
+domain:hostedocsp.atlas.globalsign.com
 domain:hsbc
 domain:hsbc.com
 domain:hsbc.com.eg
@@ -268,6 +274,7 @@ domain:jingxi.com
 domain:jiyoujia.com
 domain:jkcsjd.com
 domain:joybuy.com
+domain:jp.globalsign.com
 domain:juhuasuan.com
 domain:kanbox.com
 domain:kaola.com
@@ -314,6 +321,9 @@ domain:myvs.download.prss.microsoft.com
 domain:nic.xin
 domain:npmmirror.com
 domain:nvgate16.nvidia.com
+domain:ocngs.globalsign.com
+domain:ocsp.globalsign.com
+domain:ocsp2.globalsign.com
 domain:ocwms.com
 domain:oemsoc.download.prss.microsoft.com
 domain:oemsocuat.download.prss.microsoft.com
@@ -340,8 +350,10 @@ domain:phpwind.com
 domain:phpwind.net
 domain:pinduoduo.com
 domain:pinduoduo.net
+domain:ping.ubnt.com
 domain:platform.dell.com
 domain:podcast.xyz
+domain:profile.globalsign.com
 domain:qcc.qualcomm.com
 domain:qdmm.com
 domain:qianxun.com
@@ -358,12 +370,16 @@ domain:qualcomm.cn.cdn.cloudflare.net
 domain:qzone.com
 domain:r.bing.com
 domain:readnovel.com
+domain:regist.globalsign.com
 domain:rnote.com
 domain:rongshuxia.com
 domain:rsm.download.prss.microsoft.com
 domain:ruguoapp.com
 domain:sdx.microsoft.com
+domain:seal.globalsign.com
 domain:sectigochina.com.cdn.cloudflare.net
+domain:secure.globalsign.com
+domain:secure.staging.globalsign.com
 domain:servicewechat.com
 domain:sgsic.com
 domain:sgst.prod.dl.playstation.net
@@ -371,6 +387,7 @@ domain:sharepoint.com
 domain:sharepointonline.com
 domain:shejijia.com
 domain:shenjing.com
+domain:shop.globalsign.com
 domain:shssdc.com
 domain:shyhhema.com
 domain:sina
@@ -385,14 +402,17 @@ domain:smartont.net
 domain:software.download.prss.microsoft.com
 domain:sparenode.com
 domain:spoprod-a.akamaihd.net
+domain:ssif1.globalsign.com
 domain:static.eprintsw.com
 domain:steamserver.net
+domain:stg-certified-timestamp.globalsign.com
 domain:storage.live.com
 domain:storage.msn.com
 domain:storecorefulfillment.download.prss.microsoft.com
 domain:storeedge.microsoft.com
 domain:supet.com
 domain:support-cn.samsung.com
+domain:support.globalsign.com
 domain:surface.download.prss.microsoft.com
 domain:surface.downloads.prss.microsoft.com
 domain:tanx.com
@@ -412,8 +432,10 @@ domain:tencentmiying.com
 domain:tengmed.com
 domain:tenpay.com
 domain:tenpayglobal.com
+domain:testjp.globalsign.com
 domain:tfogc.com
 domain:th.bing.com
+domain:time.izatcloud.net
 domain:tingbook.com
 domain:tmall
 domain:tmall.com
@@ -456,6 +478,7 @@ domain:windbg.download.prss.microsoft.com
 domain:windowsupdate.microsoft.com
 domain:wo116114.com
 domain:wuliujie.com
+domain:www.globalsign.com
 domain:www.redhat.com
 domain:www.st.com
 domain:wxcloudrun.com
@@ -499,7 +522,6 @@ domain:yunos.com
 domain:yushanfang.com
 domain:zhisheng.com
 domain:zuodao.com
-full:7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 full:fds-cn.xbetservices.akadns.net
 full:res-1.cdn.office.net
 full:res-2.cdn.office.net
