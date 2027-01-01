@@ -157,6 +157,7 @@ domain:errlog.umeng.com
 domain:errnewlog.umeng.com
 domain:exp.sug.browser.miui.com
 domain:f-log-extension.grammarly.io
+domain:fancyapi.com
 domain:fdkss.sbs
 domain:fundingchoicesmessages.google.com
 domain:fw.qq.com
@@ -389,6 +390,7 @@ full:ad.iot.360.cn
 full:ad.jia.360.cn
 full:ad.life.360.cn
 full:ad.maoyan.com
+full:ad.nbxskeji.com
 full:ad.partner.gifshow.com
 full:ad.player.baidu.com
 full:ad.qingting.fm
@@ -447,7 +449,6 @@ full:ads.95516.com
 full:ads.adfunlink.com
 full:ads.auctions.yahoo.com
 full:ads.finance.yahoo.com
-full:ads.google.cn
 full:ads.huan.tv
 full:ads.huantest.com
 full:ads.icloseli.cn
@@ -476,7 +477,6 @@ full:adse.test.ximalaya.com
 full:adse.wsa.ximalaya.com
 full:adse.ximalaya.com
 full:adsebs.ximalaya.com
-full:adsense.google.cn
 full:adservice.google.com
 full:adserviceretry.kugou.com
 full:adsfile.bssdlbig.kugou.com
@@ -544,6 +544,7 @@ full:analysis.chatglm.cn
 full:analysis.yozocloud.cn
 full:analytics-api.samsunghealthcn.com
 full:analytics.adjust.cn
+full:analytics.map.qq.com
 full:analytics.oceanengine.com
 full:analytics.pinterest.com
 full:analytics.pointdrive.linkedin.com
@@ -552,6 +553,7 @@ full:analytics.rayjump.com
 full:analytics.s3.amazonaws.com
 full:analytics.slashdotmedia.com
 full:analytics.tiktok.com
+full:analytics.us.tiktok.com
 full:analytics.woozooo.com
 full:analyticsengine.s3.amazonaws.com
 full:analyze.lemurbrowser.com
@@ -602,6 +604,7 @@ full:bdapi-ads.realmemobile.com
 full:bdapi-in-ads.realmemobile.com
 full:bdapi.ads.oppomobile.com
 full:bdcdncnc.inter.71edge.com
+full:bdlog.tanx.com
 full:beacon.qq.com
 full:beaconcdn.qq.com
 full:beacons.gvt2.com
@@ -609,14 +612,16 @@ full:bes-mtj.baidu.com
 full:bgg.baidu.com
 full:bianxian.com
 full:bid.shanghailingye.cn
-full:biz.weibo.com
 full:bj-td-menta-01-callback.advlion.com
 full:bj.ad.track.66mobi.com
+full:bjuser.jpush.cn
 full:blackhole.m.jd.com
 full:books-analytics-events.apple.com
 full:boost-cmp.hismarttv.com
 full:bootpreload.uve.weibo.com
+full:bootrealtime.uve.weibo.com
 full:brandadsstatic.vivo.com.cn
+full:brandvideo.biz.weibo.com
 full:browser-intake-datadoghq.com
 full:browsercfg-drcn.cloud.dbankcloud.cn
 full:bsrv.qq.com
@@ -624,10 +629,12 @@ full:business-api.tiktok.com
 full:c.bidtoolads.com
 full:c.etoolads.cn
 full:c.evidon.com
+full:c.gdt.qq.com
 full:c.gj.qq.com
 full:c.kuaiduizuoye.com
 full:c.sayhi.360.cn
 full:c2.gdt.qq.com
+full:c3.gdt.qq.com
 full:canvas-cdn.gdt.qq.com
 full:catalog.fjwhcbsh.com
 full:cbjs.baidu.com
@@ -643,8 +650,11 @@ full:cdn.iads.unitychina.cn
 full:cdn.liftoff-creatives.io
 full:cdn.usefathom.com
 full:cdn.ynuf.aliapp.org
+full:ce3e75d5-ipv6.jpush.cn
+full:ce3e75d5.jpush.cn
 full:cfg.imtt.qq.com
 full:chat1.jd.com
+full:cheka.biz.weibo.com
 full:chiq-cloud.com
 full:ck.ads.oppomobile.com
 full:click.chinaliftoff.io
@@ -669,6 +679,7 @@ full:commercial.shouji.360.cn
 full:conf.hpplay.cn
 full:config.chsmarttv.com
 full:config.inmobi.com
+full:config.jpush.cn
 full:cpc-service-square.aiclk.com
 full:cpro.baidustatic.com
 full:crash2.zhihu.com
@@ -714,7 +725,7 @@ full:events.mapbox.com
 full:events.reddit.com
 full:events.redditmedia.com
 full:eventv1.leidong.rayenergytech.com
-full:fancyapi.com
+full:ex.m.jd.com
 full:fclog.baidu.com
 full:feed-image.baidu.com
 full:file.daihuo.qq.com
@@ -727,7 +738,6 @@ full:g-adnet.hiaiabc.com
 full:g-staic.ganjingworld.com
 full:g.cn.miaozhen.com
 full:g.dtv.cn.miaozhen.com
-full:g.fancyapi.com
 full:g2.ganjing.world
 full:game.loveota.com
 full:gdfp.gifshow.com
@@ -787,6 +797,8 @@ full:iadsdk.apple.com
 full:ifacelog.iqiyi.com
 full:ifs.tanx.com
 full:ii.gdt.qq.com
+full:im-x.jd.com
+full:im64.jpush.cn
 full:image-ad.sm.cn
 full:image.hpplay.cn
 full:images.outbrainimg.com
@@ -809,12 +821,11 @@ full:irc.qubiankeji.com
 full:ixav-cse.avlyun.com
 full:iyfbodn.com
 full:janapi.jd.com
-full:jiguang.cn
-full:jpush.cn
 full:jpush.html5.qq.com
 full:jpush.io
 full:js.users.51.la
 full:jswebcollects.kugou.com
+full:kadmimage.biz.weibo.com
 full:kde.qq.com
 full:kepler.jd.com
 full:kl.67it.com
@@ -825,11 +836,9 @@ full:ks-p2p.pull.yximgs.com
 full:ks.ferlytc.com
 full:ks.pull.yximgs.com
 full:kwpush.kuwo.cn
-full:l6.fancyapi.com
 full:launcher.smart-tv.cn
 full:launcherimg.smart-tv.cn
 full:lf-event-manager.oceanengine.com
-full:lftxali.fancyapi.com
 full:lh3.googleadsserving.cn
 full:litchiads.com
 full:live-api.hktvmall.com
@@ -982,6 +991,8 @@ full:pl.cp31.ott.cibntv.net
 full:pms.mb.qq.com
 full:policy.video.ptqy.gitv.tv
 full:pos.baidu.com
+full:preload-click.uve.weibo.com
+full:preload-impression.uve.weibo.com
 full:prod-mediate-events.applovin.com
 full:prom-sdkv2.jysper.net
 full:promotion-partner.kuaishou.com
@@ -997,6 +1008,7 @@ full:qzs.gdtimg.com
 full:recmd-cmp.hismarttv.com
 full:recommend-drcn.hms.dbankcloud.cn
 full:report.dxunion.cn
+full:report.shunchangzhixing.com
 full:report.tencentmusic.com
 full:report.tv.kohesport.qq.com
 full:res.hubcloud.com.cn
@@ -1018,6 +1030,7 @@ full:rt.applvn.com
 full:rtb.adxsenmeng.com
 full:rtb.voiceads.cn
 full:s.amazon-adsystem.com
+full:s.jpush.cn
 full:s1.cdn-sg.advlion.com
 full:s8t.teads.tv
 full:saad.ms.zhangyue.net
@@ -1028,6 +1041,7 @@ full:samsungads.com
 full:saxysec.com
 full:scs.openspeech.cn
 full:sdk-ab-config.qquanquan.com
+full:sdk-adx.shanghailingye.cn
 full:sdk-cache.video.ptqy.gitv.tv
 full:sdk-track.66mobi.com
 full:sdk.1rtb.net
@@ -1039,13 +1053,17 @@ full:sdk.hzsanjiaomao.com
 full:sdk.hzzfcm.com
 full:sdk.markmedia.com.cn
 full:sdk.mobads.adwangmai.com
+full:sdkaction.biz.weibo.com
 full:sdkapi.cloooud.com
 full:sdkapp.uve.weibo.com
 full:sdkauth.hpplay.cn
+full:sdkclick.biz.weibo.com
+full:sdkclick.uve.weibo.com
 full:sdkconf.avlyun.com
 full:sdkconfig.ad.intl.xiaomi.com
 full:sdkconfig.play.aiseet.atianqi.com
 full:sdkconfig.video.qq.com
+full:sdkmonitor.biz.weibo.com
 full:sdkoptedge.chinanetcenter.com
 full:sdktmp.hubcloud.com.cn
 full:sdownload.stargame.com
@@ -1054,15 +1072,18 @@ full:search3-search.ixigua.com
 full:search5-search-hl.ixigua.com
 full:search5-search.ixigua.com
 full:securemetrics.apple.com
+full:seeds-sina.xycdn.com
 full:sensors-log.dongqiudi.com
 full:sentry.music.163.com
 full:service.changhong.upgrade2.huan.tv
 full:service.vmos.cn
 full:sf16-static.i18n-pglstatp.com
+full:sh.jd.com
 full:shihuo-new.log.shihuocdn.cn
 full:shihuo.log.shihuocdn.cn
 full:shouji.sogou.com
 full:sigmob.com
+full:sis-ipv6.jpush.cn
 full:skdisplay.jd.com
 full:sl.hpplay.cn
 full:slb-p2p.vcloud.ks-live.com
@@ -1074,6 +1095,8 @@ full:sngmta.qq.com
 full:snowflake.qq.com
 full:spider-tracker.xiaohongshu.com
 full:ssapi.anythinktech.com
+full:ssp-sdk-api.jiguang.cn
+full:ssp-sdk-status.jiguang.cn
 full:ssp.cloooud.com
 full:staging-notify.sec.miui.com
 full:stat.dongqiudi.com
@@ -1083,6 +1106,8 @@ full:static-s.iqiyi.com
 full:static.ads-twitter.com
 full:statichf.shihuocdn.cn
 full:statics.woozooo.com
+full:stats-ipv6.jpush.cn
+full:stats.jpush.cn
 full:stats.wp.com
 full:statsigapi.net
 full:stg-data.ads.heytapmobi.com
@@ -1098,7 +1123,6 @@ full:t.l.qq.com
 full:t.teads.tv
 full:t002.ottcn.com
 full:t1.teads.tv
-full:t2.fancyapi.com
 full:t7z.cupid.ptqy.gitv.tv
 full:tagtic.cn
 full:target.ads.jihuoniao.com
@@ -1128,6 +1152,7 @@ full:tnc3-alisc1.toutiaoapi.com
 full:tnc3-bjlgy.bytedance.com
 full:tnc3-bjlgy.snssdk.com
 full:tnc3-bjlgy.toutiaoapi.com
+full:toblog.volceapplog.com
 full:tpa-hcdn.iqiyi.com
 full:tpc.googlesyndication-cn.com
 full:tpc.googlesyndication.com
@@ -1145,6 +1170,8 @@ full:tracker-prd.aldi.com.cn
 full:tracking-adnet.vivo.com.cn
 full:tracking.rus.miui.com
 full:tracklog.58.com
+full:tsis.jpush.cn
+full:tstatic.66mobi.com
 full:tuiguang.meitu.com
 full:tvapp.hpplay.cn
 full:tvuser-ch.cedock.com
@@ -1160,11 +1187,13 @@ full:udcm.yahoo.com
 full:uedas.qidian.com
 full:uhabo.com
 full:ulog-sdk.gifshow.com
+full:ulog-sdk.ksapisrv.com
 full:ulogjs.gifshow.com
 full:ulogs.umengcloud.com
 full:umini.shujupie.com
 full:union-mlog.bigda.com
 full:union-record.oss-cn-zhangjiakou.aliyuncs.com
+full:union.eff.qq.com
 full:upc.zztfly.com
 full:update.avlyun.sec.miui.com
 full:update.lejiao.tv
@@ -1177,9 +1206,11 @@ full:upos-sz-mirror14b.bilivideo.com
 full:upos-sz-pcdnyf302.bilivideo.com
 full:uranus.jd.com
 full:us.l.qq.com
+full:user.jpush.cn
 full:usr-api.aiclk.com
 full:v.110route.cn
 full:v.adx.hubcloud.com.cn
+full:v.gdt.qq.com
 full:v1-ad.video.yximgs.com
 full:v2-ad.video.yximgs.com
 full:v2-api-channel-launcher.hismarttv.com
@@ -1188,6 +1219,7 @@ full:v2.reachmax.cn
 full:v2mi.gdt.qq.com
 full:v3-ad.video.yximgs.com
 full:v3.gdt.qq.com
+full:v3mi.gdt.qq.com
 full:vd6.l.qq.com
 full:vi.l.qq.com
 full:video-ad.sm.cn
@@ -1199,6 +1231,7 @@ full:vipgslb.hpplay.cn
 full:virusinfo-cloudscan-cn.heytapmobi.com
 full:vlive.qqvideo.tc.qq.com
 full:volc.bj.ad.track.66mobi.com
+full:vs.biz.weibo.com
 full:vungle.com
 full:w.l.qq.com
 full:w1.askwai.com
@@ -1206,6 +1239,8 @@ full:w1.gskwai.com
 full:w1.kskwai.com
 full:watson.microsoft.com
 full:watson.telemetry.microsoft.com
+full:wbapp.mobile.sina.cn
+full:wbapp.uve.weibo.com
 full:wc.51.la
 full:wcp.taobao.com
 full:weather-analytics-events.apple.com
